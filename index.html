@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f36b21">
+<meta name="description" content="Centrum U7 - bowling, bilard, oferty i korzyści w jednej aplikacji.">
+<title>Centrum U7</title>
+<style>
+:root{--orange:#f36b21;--orange2:#ff8a3d;--ink:#171717;--muted:#777;--paper:#f5f5f3;--white:#fff;--line:#e9e9e7;--green:#25865a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:86px}
+button{font:inherit;cursor:pointer} .app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;box-shadow:0 0 40px #0000000a}
+.topbar{height:68px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-1px;font-size:22px}.logo{background:var(--orange);color:white;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-weight:1000;font-size:19px;line-height:1}.logo small{font-size:7px;letter-spacing:1px;display:block;text-align:center;margin-top:-3px}
+.top-actions{display:flex;gap:9px}.round{border:0;background:#f3f3f1;width:40px;height:40px;border-radius:50%;font-size:18px}
+main{padding:22px 18px 30px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--orange);text-transform:uppercase}.heading{font-size:29px;letter-spacing:-1.1px;line-height:1.06;margin:8px 0 7px;font-weight:900}.sub{color:#777;font-size:14px;line-height:1.45;margin:0 0 20px}
+.hero{height:258px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(125deg,#f36b21 0%,#f88739 54%,#ffb36b 100%);color:white;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px #f36b2130}
+.hero:before{content:"";position:absolute;width:250px;height:250px;border:32px solid #ffffff24;border-radius:50%;right:-65px;top:22px}
+.hero:after{content:"";position:absolute;width:125px;height:125px;border:18px solid #ffffff22;border-radius:50%;right:55px;top:85px}
+.hero-content{position:relative;z-index:1;max-width:72%}.hero-tag{font-size:10px;letter-spacing:1.5px;font-weight:900;background:#ffffff25;border:1px solid #ffffff55;padding:7px 10px;border-radius:20px;display:inline-block}
+.hero h2{font-size:31px;line-height:1.02;letter-spacing:-1px;margin:15px 0 8px;font-weight:900}.hero p{font-size:13px;line-height:1.4;margin:0;max-width:230px;color:#fff4eb}
+.hero-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}.cta{border:0;background:white;color:var(--ink);font-weight:800;padding:12px 16px;border-radius:12px;font-size:13px}.hero-mark{font-size:52px;filter:drop-shadow(0 6px 6px #9b3b1b44);margin-right:8px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px}.section-head h3{margin:0;font-size:20px;letter-spacing:-.5px}.text-link{border:0;background:none;color:var(--orange);font-weight:800;font-size:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line);min-width:0}.tile-art{height:105px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}.tile-art.orange{background:#ffeadc}.tile-art.dark{background:#252525;color:white}.tile-art.cream{background:#f1eee8}.tile-art.red{background:#f8dfd7}.tile-art:after{content:"";position:absolute;width:115px;height:115px;border:13px solid #ffffff80;border-radius:50%;right:-28px;bottom:-62px}
+.tile-body{padding:12px}.tile-body h4{font-size:14px;margin:0 0 5px;line-height:1.2}.tile-body p{font-size:11px;color:#777;line-height:1.35;margin:0 0 10px}.mini-link{font-size:11px;color:var(--orange);font-weight:800}
+.promo-strip{background:#1d1d1d;color:white;border-radius:16px;padding:17px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.promo-strip strong{font-size:15px;display:block;margin-bottom:4px}.promo-strip span{font-size:11px;color:#c9c9c9}.promo-strip button{background:var(--orange);color:white;border:0;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:76px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
+.nav button{border:0;background:transparent;color:#888;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:700}.nav button .ico{font-size:20px;line-height:1.1}.nav button.active{color:var(--orange)}.nav button.active .ico{transform:translateY(-1px)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.panel h3{margin:0 0 8px;font-size:17px}.panel p{font-size:13px;color:#777;line-height:1.5;margin:0}.row-card{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.row-card:last-child{border:0}.row-icon{width:48px;height:48px;border-radius:13px;background:#ffeadc;display:grid;place-items:center;font-size:24px;flex-shrink:0}.row-card strong{display:block;font-size:14px}.row-card small{display:block;color:#777;font-size:11px;margin-top:4px}.pill{font-size:10px;font-weight:800;color:var(--orange);background:#fff0e6;padding:6px 9px;border-radius:20px;margin-left:auto}
+.primary{border:0;background:var(--orange);color:white;border-radius:12px;padding:14px 17px;font-weight:800;width:100%;margin-top:12px}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;width:100%;margin-top:9px}
+.points-card{background:linear-gradient(130deg,#f36b21,#ff9149);border-radius:18px;color:white;padding:20px;margin:16px 0}.points-card small{opacity:.85;font-size:11px}.points{font-size:38px;font-weight:900;letter-spacing:-1px;margin:7px 0}.points-card button{background:white;color:var(--ink);border:0;border-radius:10px;padding:11px 14px;font-weight:800;margin-top:8px}
+.qr{width:190px;height:190px;margin:18px auto;background:repeating-conic-gradient(#111 0% 25%,#fff 0% 50%) 50% / 14px 14px;border:12px solid white;outline:1px solid var(--line);position:relative}.qr:after{content:"DEMO";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:25px;color:var(--orange);text-shadow:0 1px white,1px 0 white,-1px 0 white,0 -1px white}
+.location-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.location-card h3{font-size:16px;margin:0 0 6px}.location-card p{font-size:12px;color:#777;line-height:1.5;margin:0}.location-card button{margin-top:12px;border:0;background:#fff0e6;color:var(--orange);font-weight:800;padding:10px 12px;border-radius:9px}
+.notice{font-size:11px;color:#888;line-height:1.45;margin:16px 2px}.hidden{display:none!important}.back{border:0;background:none;color:var(--orange);font-weight:800;padding:0;margin:0 0 18px}
+@media(min-width:700px){body{padding:24px 0}.app{border-radius:24px;overflow:hidden;min-height:calc(100vh - 48px)}.topbar{position:relative}.nav{bottom:24px;border-radius:0 0 24px 24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">U7<small>CENTRUM</small></div><span>CENTRUM U7</span></div>
+  <div class="top-actions"><button class="round" aria-label="Powiadomienia" onclick="showToast('Powiadomienia pojawią się tutaj.')">♧</button><button class="round" aria-label="Profil" onclick="go('profile')">☺</button></div>
+</header>
+<main id="view"></main>
+<nav class="nav" aria-label="Nawigacja główna">
+  <button data-tab="offers" class="active" onclick="go('offers')"><span class="ico">▣</span>Oferty</button>
+  <button data-tab="rewards" onclick="go('rewards')"><span class="ico">✦</span>Nagrody</button>
+  <button data-tab="reserve" onclick="go('reserve')"><span class="ico">◷</span>Rezerwuj</button>
+  <button data-tab="places" onclick="go('places')"><span class="ico">⌖</span>Obiekty</button>
+  <button data-tab="profile" onclick="go('profile')"><span class="ico">♙</span>Profil</button>
+</nav>
+</div>
+<script>
+const bookingUrl='https://kregielnia24.pl/wybierz/123-480-121-201';
+const locations=[
+ ['Gdańsk Śródmieście','Plac Dominikański 7, 80-844 Gdańsk','58 305 55 77','8 torów bowlingowych · 10 stołów bilardowych'],
+ ['Gdańsk Wrzeszcz','ul. Jana Kilińskiego 4, 80-452 Gdańsk','58 506 56 77','17 torów bowlingowych · 5 stołów bilardowych'],
+ ['Gdynia','ul. Świętojańska 133, 81-404 Gdynia','58 66 22 777','9 torów bowlingowych · 4 stoły bilardowe']
+];
+let current='offers', detail=null;
+const view=document.getElementById('view');
+function go(tab){current=tab;detail=null;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render()}
+function offerDetail(name){detail=name;render()}
+function showToast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:13px 17px;border-radius:12px;font-size:12px;z-index:30;max-width:85%;text-align:center';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function offerTile(icon,cls,title,desc){return `<article class="tile" onclick="offerDetail('${title.replace(/'/g,"\\'")}')"><div class="tile-art ${cls}">${icon}</div><div class="tile-body"><h4>${title}</h4><p>${desc}</p><span class="mini-link">ZOBACZ WIĘCEJ →</span></div></article>`}
+function render(){
+ if(detail){view.innerHTML=`<button class="back" onclick="detail=null;render()">← Wróć do ofert</button><div class="eyebrow">CENTRUM U7 · OFERTA</div><h1 class="heading">${detail}</h1><p class="sub">Poznaj możliwości i zaplanuj wizytę w Centrum U7.</p><div class="panel"><div style="font-size:52px;margin-bottom:10px">🎳</div><h3>${detail}</h3><p>To przykładowa karta oferty w prototypie aplikacji. Docelowo znajdą się tu aktualne zdjęcia, opis, cena, zakres pakietu, warunki oraz termin obowiązywania zatwierdzone przez zespół U7.</p><button class="primary" onclick="go('reserve')">Przejdź do rezerwacji</button></div><p class="notice">Treść demonstracyjna. Aktualne warunki ofert sprawdzaj na u7.pl.</p>`;return}
+ if(current==='offers'){view.innerHTML=`
+ <div class="eyebrow">DOBRZE CIĘ WIDZIEĆ</div><h1 class="heading">Co dziś wybierasz?</h1><p class="sub">Zbierz ekipę. Resztą zajmiemy się my.</p>
+ <section class="hero"><div class="hero-content"><span class="hero-tag">CENTRUM U7 · CZAS NA GRĘ</span><h2>Więcej gry.<br>Więcej emocji.</h2><p>Bowling, bilard i dobre jedzenie. Znajdź coś dla swojej ekipy.</p></div><div class="hero-bottom"><button class="cta" onclick="go('reserve')">ZAREZERWUJ TOR →</button><div class="hero-mark">🎳</div></div></section>
+ <div class="section-head"><h3>Znajdź coś dla siebie</h3><button class="text-link" onclick="showToast('Wszystkie kategorie są widoczne poniżej.')">ZOBACZ</button></div>
+ <div class="tiles">
+ ${offerTile('🎳','orange','Bowling i bilard','Wybierz grę i zaproś znajomych.')}
+ ${offerTile('🍕','cream','Gastronomia','Coś dobrego do wspólnej gry.')}
+ ${offerTile('🎂','red','Urodziny dla dzieci','Turniej, animacje i dużo zabawy.')}
+ ${offerTile('🏫','dark','Szkoły i grupy','Aktywna lekcja i wspólny czas.')}
+ ${offerTile('🤝','cream','Firmy i eventy','Integracje i wydarzenia firmowe.')}
+ ${offerTile('✨','orange','Oferty sezonowe','Sprawdź aktualne akcje U7.')}
+ </div>
+ <div class="promo-strip"><div><strong>Masz już konto U7?</strong><span>Sprawdź swoje punkty i dostępne nagrody.</span></div><button onclick="go('profile')">MÓJ PROFIL</button></div>
+ <p class="notice">Prototyp aplikacji Centrum U7. Przykładowe kafelki i treści nie są aktualną ofertą handlową.</p>`}
+ if(current==='rewards'){view.innerHTML=`<div class="eyebrow">PROGRAM LOJALNOŚCIOWY</div><h1 class="heading">Nagrody za grę</h1><p class="sub">Zbieraj punkty podczas wizyt w Centrum U7 i wymieniaj je na nagrody.</p><div class="panel"><h3>Twoje punkty czekają</h3><p>Zaloguj się, aby zobaczyć saldo i katalog nagród dostępny dla uczestników programu.</p><button class="primary" onclick="go('profile')">ZALOGUJ SIĘ</button></div><div class="section-head"><h3>Jak to działa?</h3></div><div class="panel"><div class="row-card"><div class="row-icon">1</div><div><strong>Załóż konto</strong><small>Dołącz do programu lojalnościowego.</small></div></div><div class="row-card"><div class="row-icon">2</div><div><strong>Pokaż swój kod QR</strong><small>Pracownik zeskanuje go przy rozliczeniu.</small></div></div><div class="row-card"><div class="row-icon">3</div><div><strong>Zbieraj i wymieniaj</strong><small>Wykorzystuj punkty na dostępne nagrody.</small></div></div></div><p class="notice">Zasady programu, saldo i nagrody zostaną podłączone po wdrożeniu systemu lojalnościowego. Ta wersja nie nalicza punktów.</p>`}
+ if(current==='reserve'){view.innerHTML=`<div class="eyebrow">ZAPLANUJ WIZYTĘ</div><h1 class="heading">Rezerwuj w U7</h1><p class="sub">Wybierz obiekt i przejdź do systemu rezerwacji.</p><div class="panel"><h3>Rezerwacja bowlingu</h3><p>Rezerwacje są dostępne również bez logowania. Wybierz termin i obiekt w systemie rezerwacyjnym.</p><button class="primary" onclick="window.open(bookingUrl,'_blank','noopener')">OTWÓRZ REZERWACJĘ →</button></div>${locations.map((l,i)=>`<div class="location-card"><h3>${l[0]}</h3><p>${l[1]}<br>${l[3]}</p><button onclick="window.open(bookingUrl,'_blank','noopener')">REZERWUJ W TYM OBIEKCIE</button></div>`).join('')}<p class="notice">W prototypie rezerwacja otwiera zewnętrzny system Kregielnia24. Osadzenie go wewnątrz aplikacji wymaga potwierdzenia możliwości technicznych przez dostawcę.</p>`}
+ if(current==='places'){view.innerHTML=`<div class="eyebrow">JESTEŚMY BLISKO</div><h1 class="heading">Wybierz swoje U7</h1><p class="sub">Trzy obiekty. Bowling, bilard i gastronomia.</p><div class="panel" style="padding:0;overflow:hidden"><div style="height:150px;background:linear-gradient(135deg,#ffe4d2,#f8a16a);display:grid;place-items:center;font-size:48px">📍</div><div style="padding:15px"><strong>Centrum U7 · Trójmiasto</strong><p style="font-size:12px;color:#777;margin-top:5px">Wybierz obiekt poniżej, aby sprawdzić dane kontaktowe i wyznaczyć trasę.</p></div></div>${locations.map(l=>`<div class="location-card"><h3>${l[0]}</h3><p>${l[1]}<br>Tel. ${l[2]}<br>${l[3]}</p><button onclick="window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('${l[1]}'),'_blank','noopener')">WYZNACZ TRASĘ ↗</button></div>`).join('')}<p class="notice">Dane obiektów na podstawie oficjalnej strony u7.pl.</p>`}
+ if(current==='profile'){view.innerHTML=`<div class="eyebrow">STREFA KLIENTA</div><h1 class="heading">Twój profil U7</h1><p class="sub">Wszystkie korzyści i wizyty w jednym miejscu.</p><div class="panel"><div style="display:flex;align-items:center;gap:12px"><div class="row-icon" style="width:54px;height:54px;border-radius:50%">♙</div><div><strong>Witaj w Centrum U7</strong><small style="display:block;color:#888;margin-top:4px;font-size:11px">Zaloguj się lub utwórz konto</small></div></div><button class="primary" onclick="showToast('Logowanie SMS zostanie uruchomione w kolejnym etapie.')">ZALOGUJ SIĘ / ZAŁÓŻ KONTO</button></div><div class="points-card"><small>PROGRAM LOJALNOŚCIOWY U7</small><div class="points">— pkt</div><small>Twoje saldo punktów pojawi się po zalogowaniu.</small><br><button onclick="showToast('Indywidualny kod QR będzie dostępny po uruchomieniu kont.')">POKAŻ KOD QR</button></div><div class="panel"><h3>Twoje konto</h3><div class="row-card"><div class="row-icon">▤</div><div><strong>Historia aktywności</strong><small>Wizyty, zdobyte punkty i wykorzystane nagrody.</small></div></div><div class="row-card"><div class="row-icon">券</div><div><strong>Kupony i rabaty</strong><small>Twoje dostępne korzyści.</small></div></div><div class="row-card"><div class="row-icon">⚙</div><div><strong>Ustawienia powiadomień</strong><small>Zarządzaj informacjami z U7.</small></div></div></div><p class="notice">Logowanie, dane konta, punkty i kod QR są na tym etapie makietą. Nie podawaj tu prawdziwych danych.</p>`}
+}
+render();
+</script>
+</body>
+</html>
