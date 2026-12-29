@@ -86,7 +86,7 @@ main{padding:22px 18px 30px}.eyebrow{font-size:11px;font-weight:800;letter-spaci
     <input id="termsInput" type="checkbox" style="margin-top:2px">
     Akceptuję regulamin programu lojalnościowego Centrum U7.
    </label>
-   <button class="primary" onclick="demoCompleteRegistration()">UTWÓRZ KONTO</button>
+   <button type="button" class="primary" onclick="demoCompleteRegistration()">UTWÓRZ KONTO</button>
   </div>
  </div>
 </div>
@@ -108,7 +108,7 @@ function offerDetail(name){detail=name;render()}
 function showLocation(i){selectedLoc=i;detail='__location';render()}
 function showMenu(i){selectedLoc=i;detail='__menu';menuCategory='Wszystko';render()}
 function setMenuCategory(c){menuCategory=c;render()}
-function showToast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:13px 17px;border-radius:12px;font-size:12px;z-index:30;max-width:85%;text-align:center';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function showToast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:13px 17px;border-radius:12px;font-size:12px;z-index:60;max-width:85%;text-align:center';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
 function offerTile(icon,cls,title,desc){return `<article class="tile" onclick="offerDetail('${title.replace(/'/g,"\\'")}')"><div class="tile-art ${cls}">${icon}</div><div class="tile-body"><h4>${title}</h4><p>${desc}</p><span class="mini-link">ZOBACZ WIĘCEJ →</span></div></article>`}
 
 function openAuth(){document.getElementById('authModal').classList.remove('hidden');document.getElementById('phoneStep').classList.remove('hidden');document.getElementById('codeStep').classList.add('hidden');document.getElementById('registrationStep').classList.add('hidden');document.getElementById('authTitle').textContent='Zaloguj się'}
@@ -116,7 +116,7 @@ function closeAuth(){document.getElementById('authModal').classList.add('hidden'
 function demoSendCode(){const v=document.getElementById('phoneInput').value.replace(/\D/g,'');if(v.length!==9){showToast('Wpisz poprawny 9-cyfrowy numer telefonu.');return}document.getElementById('phoneStep').classList.add('hidden');document.getElementById('codeStep').classList.remove('hidden');document.getElementById('authTitle').textContent='Wpisz kod SMS';}
 function backToPhone(){document.getElementById('codeStep').classList.add('hidden');document.getElementById('phoneStep').classList.remove('hidden');document.getElementById('authTitle').textContent='Zaloguj się'}
 function demoVerifyCode(){
- const code=document.getElementById('codeInput').value.replace(/\\D/g,'');
+ const code=document.getElementById('codeInput').value.replace(/\D/g,'');
  if(code!=='123456'){showToast('Nieprawidłowy kod. Wpisz 123456.');return}
  document.getElementById('codeStep').classList.add('hidden');
  document.getElementById('registrationStep').classList.remove('hidden');
@@ -136,10 +136,10 @@ function demoCompleteRegistration(){
  let age=today.getFullYear()-dob.getFullYear();
  const monthDiff=today.getMonth()-dob.getMonth();
  if(monthDiff<0||(monthDiff===0&&today.getDate()<dob.getDate()))age--;
- if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){showToast('Podaj prawidłowy adres e-mail.');return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Podaj prawidłowy adres e-mail.');return}
  if(!terms){showToast('Zaakceptuj regulamin programu lojalnościowego.');return}
  demoName=first+' '+last; demoBirth=birth; demoAge=age; demoEmail=email;
- demoPhone=document.getElementById('phoneInput').value.replace(/\\D/g,'');
+ demoPhone=document.getElementById('phoneInput').value.replace(/\D/g,'');
  demoLoggedIn=true;
  closeAuth();current='profile';detail=null;
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='profile'));
